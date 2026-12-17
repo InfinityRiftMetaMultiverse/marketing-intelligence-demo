@@ -46,7 +46,7 @@ const decide = (r, k) => {
   if (!r.n) return review("Suggest a pause", money(r.s) + " spent with no customers");
   const c = r.s / r.n;
   return c <= k
-    ? done("Keep running, " + money(c) + " per customer", "Under the " + money(k) + " target")
+    ? done("Keep running, " + money(c) + " per customer", "At or below the " + money(k) + " target")
     : review(
         "Suggest cutting spend by " + Math.round((1 - k / c) * 100) + "%",
         money(c) + " per customer is over " + money(k),

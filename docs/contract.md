@@ -31,7 +31,7 @@ The stable ID joins the result to its source. The display text appears in the qu
   "id": "M-101",
   "result": "done",
   "out": "Keep running, $100 per customer",
-  "why": "Under the $150 target"
+  "why": "At or below the $150 target"
 }
 ```
 

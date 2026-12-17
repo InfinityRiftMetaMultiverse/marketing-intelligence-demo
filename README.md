@@ -15,7 +15,7 @@ Set **Most you will pay per new customer** to **$50**, then **$400**. Follow **M
 | Setting | Decision | Reason |
 |---|---|---|
 | $50 | Suggest cutting spend by 50% | $100 per customer is over $50 |
-| $400 | Keep running, $100 per customer | Under the $400 target |
+| $400 | Keep running, $100 per customer | At or below the $400 target |
 
 ## Publication history
 
