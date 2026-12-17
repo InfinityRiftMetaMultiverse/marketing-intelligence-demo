@@ -1,77 +1,42 @@
-# Marketing spend and results in one report
+# Channel performance
 
-Ad spend sits in several tools and the numbers disagree. This build joins them, works out the cost of each new customer and drafts a daily recommendation.
+**Infinity Rift**  ·  Marketing spend and results in one report
 
-**What it changes:** The business sees which ads bring customers and which waste money.
+[Interactive demo](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/marketing-intelligence) &nbsp; · &nbsp; [Walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/marketing-intelligence#v) &nbsp; · &nbsp; [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
 
-**[Run it or watch the walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/marketing-intelligence)** · [All projects](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
+![Acquisition cost at the default setting](docs/preview.png)
 
-## What this repo is
+Compare ad spend per customer with your target.
 
-A sample build that shows how I would approach the problem. It is not client work.
+## Try a decision
 
-- **Real here:** the decision rules in `rules.js`, the tests, and the page that runs them.
-- **Simulated here:** the cloud services, the AI model scores and all the data. Nothing is sent anywhere.
+Set **Most you will pay per new customer** to **$50**, then **$400**. Follow **M-101** in the results.
 
-## How it works
+| Setting | Decision | Reason |
+|---|---|---|
+| $50 | Suggest cutting spend by 50% | $100 per customer is over $50 |
+| $400 | Keep running, $100 per customer | Under the $400 target |
 
-```mermaid
-flowchart LR
-  S0["Pull spend"] --> S1
-  S1["Pull customers"] --> S2
-  S2["Match them"] --> S3
-  S3["Work out cost"] --> S4
-  S4["Recommend"] --> S5
-  S5["Daily report"]
-  S5 --> D{Decision}
-  D --> Done
-  D --> Person["Needs a person"]
-  D --> Stopped
+## Publication history
+
+Published as a public recreation during the week of December 14, 2026. The commit history starts with this portfolio release. This example isolates a workflow pattern from private work. The public scenario and records are illustrative. To respect client NDAs, original repositories, identities, operational records and credentials stay private.
+
+This edition runs JavaScript rules on synthetic records. Model scores and third-party responses are fixtures. No client account or live integration is required.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Use Node.js 20 or later for the tests. No dependencies or API keys are required.
+
+```sh
+npm test
+node -e "console.table(require('./rules.js').run())"
 ```
 
-Every item ends in one of three ways: done, needs a person, or stopped. Each decision comes with a reason.
+## Engineering guide
 
-## Sample results
+- [Architecture, workflow and integration boundaries](docs/architecture.md)
+- [Input samples, outputs and parameter contract](docs/contract.md)
+- [Verification matrix and release checklist](docs/verification.md)
+- [Confidentiality and security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-With "Most you will pay per new customer" set to $150:
-
-| Item | Input | Result | What happens | Why |
-|---|---|---|---|---|
-| M-101 | Search ads: $4,200 spent, 42 customers | Done | Keep running, $100 per customer | Under the $150 target |
-| M-102 | Social ads: $3,600 spent, 12 customers | Needs a person | Suggest cutting spend by 50% | $300 per customer is over $150 |
-| M-103 | Video ads: $900 spent, CRM 3, analytics 11 | Needs a person | Tracking needs a check | CRM shows 3, analytics shows 11 |
-| M-104 | Display ads: $700 spent, 0 customers | Needs a person | Suggest a pause | $700 spent with no customers |
-| M-105 | Request to upload the raw customer list to an ad network | Stopped | Upload refused | Customer details do not leave without consent |
-
-Move the slider on the page and the results change.
-
-## Rules it never breaks
-
-- Budget changes are suggested, never made
-- Numbers that disagree are shown, not averaged
-- No raw customer data leaves
-
-## Run it
-
-```bash
-npm test      # checks every decision, needs Node 20 or newer, nothing to install
-npm start     # opens the page on a local server
-```
-
-You can also open `index.html` directly.
-
-## Files
-
-| File | What it holds |
-|---|---|
-| `rules.js` | Sample data and the `decide` function |
-| `rules.test.js` | One test per decision, plus one for the slider |
-| `index.html` | The interactive page |
-
-## In production
-
-The full version would use BigQuery, Vertex AI, Gemini, Cloud Run, Pub/Sub, Looker Studio. The rules sit between the AI step and any action, so the model suggests and plain code decides.
-
----
-
-Ethan Paulson · [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ethan-paulson-mba/) · ethan@infinityrift.com
+Built by [Ethan Paulson, MBA](https://www.linkedin.com/in/ethan-paulson-mba/) · [Infinity Rift](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
